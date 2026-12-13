@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { type Requirement, ui } from "@/lib/content";
+import { CompleteCard } from "./CompleteCard";
 import { Header } from "./Header";
 import { useSettings } from "./Providers";
 
@@ -100,6 +101,7 @@ export function RequirementPage({ req }: { req: Requirement }) {
               );
             })}
           </ol>
+          <CompleteCard req={req} complete={done === req.docs.length} />
           {done > 0 && (
             <button
               type="button"
