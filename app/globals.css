@@ -1,34 +1,72 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #0b5d4b;
-  --color-brand-dark: #08463a;
-  --color-ink: #16211e;
-  --color-muted: #55615d;
-  --color-line: #d5dedb;
-  --color-soft: #eaf3f0;
-  --color-ok: #15803d;
-  --color-ok-soft: #e7f6ec;
-  --color-warn: #9a4a00;
-  --color-warn-soft: #fff1df;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --color-brand: #123f6d;
+  --color-brand-dark: #0c2d4f;
+  --color-brand-soft: #e8f0f8;
+  --color-ink: #13202f;
+  --color-muted: #5a6677;
+  --color-line: #d9e0e8;
+  --color-soft: #eef2f6;
+  --color-page: #f5f7fa;
+  --color-ok: #1b7a4b;
+  --color-ok-soft: #e9f6ef;
+  --color-warn: #8a5300;
+  --color-warn-soft: #fff5e3;
 }
 
 html {
-  font-size: 17px;
+  font-size: 18px;
   -webkit-text-size-adjust: 100%;
 }
 html[data-size="large"] {
-  font-size: 21px;
+  font-size: 22px;
+}
+
+/* Subtle motion. Turned off for people who ask their phone for less motion. */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+@keyframes burst {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.6); }
+}
+.fade-up { animation: fade-up 320ms ease-out both; }
+.pop { animation: pop 240ms ease-out; }
+.confetti {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: burst 750ms ease-out 120ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .pop, .confetti { animation: none; }
+  .confetti { display: none; }
+  * { transition: none !important; }
 }
 
 body {
-  background: #f6f8f7;
+  background: var(--color-page);
   color: var(--color-ink);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
-  outline: 3px solid #f59e0b;
+  outline: 3px solid #2f80d1;
   outline-offset: 2px;
 }

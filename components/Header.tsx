@@ -1,24 +1,25 @@
 "use client";
 
-import Link from "next/link";
+import NextLink from "next/link";
 import { HOSPITAL, ui } from "@/lib/content";
+import { ChevronLeft } from "./Icons";
 import { useSettings } from "./Providers";
 
 export function Header({ showBack = false }: { showBack?: boolean }) {
   const { lang, setLang, size, setSize, t } = useSettings();
 
   return (
-    <header className="bg-brand text-white">
+    <header className="border-b-[3px] border-brand bg-white shadow-[0_1px_3px_rgba(16,32,48,0.06)]">
       <div className="mx-auto max-w-xl px-4 pt-3 pb-4">
         <div className="flex items-center justify-between gap-2">
           {showBack ? (
-            <Link
+            <NextLink
               href="/"
-              className="inline-flex min-h-12 items-center gap-1 rounded-xl px-2 -ml-2 text-lg font-semibold active:bg-white/15"
+              className="-ml-2 inline-flex min-h-12 items-center gap-1 rounded-xl px-2 text-lg font-semibold text-brand active:bg-brand-soft"
             >
-              <span aria-hidden="true" className="text-2xl leading-none">‹</span>
+              <ChevronLeft className="h-5 w-5" />
               {t(ui.back)}
-            </Link>
+            </NextLink>
           ) : (
             <span />
           )}
@@ -28,21 +29,21 @@ export function Header({ showBack = false }: { showBack?: boolean }) {
               onClick={() => setSize(size === "large" ? "normal" : "large")}
               aria-pressed={size === "large"}
               aria-label={t(ui.textSize)}
-              className="min-h-12 min-w-12 rounded-xl border-2 border-white/60 px-3 font-bold active:bg-white/15"
+              className="min-h-12 min-w-12 rounded-xl border border-line bg-white px-3 font-semibold text-brand active:bg-brand-soft"
             >
-              {size === "large" ? "A−" : "A+"}
+              {size === "large" ? "A-" : "A+"}
             </button>
             <button
               type="button"
               onClick={() => setLang(lang === "tl" ? "en" : "tl")}
-              className="min-h-12 rounded-xl border-2 border-white/60 px-3 font-semibold active:bg-white/15"
+              className="min-h-12 rounded-xl border border-line bg-white px-3 font-semibold text-brand active:bg-brand-soft"
             >
               {t(ui.langSwitch)}
             </button>
           </div>
         </div>
-        <p className="mt-2 text-2xl font-extrabold leading-tight">{HOSPITAL}</p>
-        <p className="mt-1 text-white/90">{t(ui.subtitle)}</p>
+        <p className="mt-3 text-2xl font-bold leading-tight tracking-tight text-brand-dark">{HOSPITAL}</p>
+        <p className="mt-1 text-muted">{t(ui.subtitle)}</p>
       </div>
     </header>
   );
